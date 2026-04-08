@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Question 💖</title>
+  <style>
+    body {
+      text-align: center;
+      margin-top: 100px;
+      font-family: Arial;
+      overflow: hidden;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      transition: 0.3s;
+    }
+
+    h1 {
+      font-size: 35px;
+      color: white;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+    }
+
+    #yesBtn {
+      background-color: green;
+      color: white;
+    }
+
+    #noBtn {
+      position: absolute;
+      background-color: red;
+      color: white;
+      left: 50%;
+      top: 60%;
+      transform: translate(-50%, -50%);
+      transition: 0.2s;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-800px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Do you love Kumar? ❤️</h1>
+
+<button id="yesBtn" onclick="acceptLove()">Yes 😍</button>
+<button id="noBtn">No 😜</button>
+
+<audio id="sound" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const sound = document.getElementById("sound");
+
+  // ❤️ Heart rain
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 200);
+
+  // 😈 Smooth escaping NO button (no cloning, no disappearing)
+  noBtn.addEventListener("mouseover", () => {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // Funny text change
+    const texts = ["No?? 😏", "Yochne maduu 😜", "Agallaa biduu 😂", " Yaakee??🥺","En Kammii Agiroduu nange?😎",];
+    noBtn.innerText = texts[Math.floor(Math.random() * texts.length)];
+
+    // Small shake effect
+    document.body.style.transform =
+      "translate(" + (Math.random()*10-5) + "px," + (Math.random()*10-5) + "px)";
+  });
+
+  // 😎 YES button
+  function acceptLove() {
+    sound.play();
+
+    // 🎉 Confetti
+    for (let i = 0; i < 80; i++) {
+      let c = document.createElement("div");
+      c.innerText = "🎉";
+      c.style.position = "fixed";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.top = Math.random() * 100 + "vh";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 2000);
+    }
+
+    // 🎨 Background color change
+    setInterval(() => {
+      document.body.style.background =
+        "hsl(" + Math.random() * 360 + ", 100%, 70%)";
+    }, 300);
+
+    // 🔔 Notification
+    if (Notification.permission === "granted") {
+      new Notification("Spandana accepted your proposal 💖");
+    } else {
+      Notification.requestPermission();
+    }
+
+    // 😂 Messages
+    setTimeout(() => alert("Good choice 😍"), 1000);
+    setTimeout(() => alert("Kumar is happy now 💖"), 2000);
+
+    // ➡️ Redirect
+    setTimeout(() => {
+      window.location.href = "thankyou.html";
+    }, 4000);
+  }
+</script>
+
+</body>
+</html>

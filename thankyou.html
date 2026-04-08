@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Accepted 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: black;
+      color: white;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-top: 80px;
+    }
+
+    /* ✨ Glowing name */
+    .name {
+      color: #ff00ff;
+      font-size: 50px;
+      animation: glow 1s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff00ff; }
+      to { text-shadow: 0 0 40px #ff00ff; }
+    }
+
+    /* 💥 YES explosion */
+    .yes {
+      position: fixed;
+      font-size: 80px;
+      color: yellow;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from { transform: scale(0); opacity: 1; }
+      to { transform: scale(3); opacity: 0; }
+    }
+
+    /* ❤️ Hearts */
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-800px); opacity: 0; }
+    }
+
+    /* 📱 Fake WhatsApp box */
+    .chat {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 250px;
+      background: #111;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 0 10px #00ffcc;
+      font-size: 14px;
+    }
+
+    .msg {
+      background: #00ffcc;
+      color: black;
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Finally</h1>
+<h1 class="name">Spandana</h1>
+<h1>accepted my love 💖</h1>
+
+<audio autoplay loop>
+  <source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mpeg">
+</audio>
+
+<!-- 📱 Fake chat -->
+<div class="chat">
+  <b>Spandana 💖</b>
+  <div class="msg">Yes 💕 I love you Kumar 😍</div>
+</div>
+
+<script>
+  // ❤️ Hearts rain
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 100);
+
+  // 💥 YES explosion spam
+  setInterval(() => {
+    let yes = document.createElement("div");
+    yes.classList.add("yes");
+    yes.innerText = "YES 💥";
+    yes.style.left = Math.random() * 100 + "vw";
+    yes.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(yes);
+    setTimeout(() => yes.remove(), 1000);
+  }, 300);
+
+  // 📳 Screen shake effect
+  setInterval(() => {
+    document.body.style.transform =
+      "translate(" + (Math.random()*10-5) + "px," + (Math.random()*10-5) + "px)";
+  }, 100);
+
+  // 😂 Funny popup spam
+  setTimeout(() => alert("She said YES 😍🔥"), 2000);
+  setTimeout(() => alert("Mission Successful 💯"), 4000);
+  setTimeout(() => alert("Kumar wins ❤️"), 6000);
+</script>
+
+</body>
+</html>
